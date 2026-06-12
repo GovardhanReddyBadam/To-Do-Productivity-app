@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>To-Do Productivity App</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="app-header">
+
+        <div class="header-content">
+
+            <h1>
+                <i class="fa-solid fa-list-check"></i>
+                To-Do Productivity App
+            </h1>
+
+            <h2 class="subtitle">
+                Skills: Arrays • LocalStorage • Dynamic DOM
+            </h2>
+
+        </div>
+
+        <button id="theme-toggle"
+            type="button"
+            aria-label="Toggle Theme">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+    </header>
+
+    <!-- =========================
+         MAIN APP
+    ========================== -->
+
+    <main class="app">
+
+        <!-- =========================
+             CREATE TASK FORM
+        ========================== -->
+
+        <section id="create-section">
+
+            <h2>
+                <i class="fa-solid fa-plus-circle"></i>
+                Create New Task
+            </h2>
+
+            <form class="create" id="task-form">
+
+                <label for="task-input" class="visually-hidden">
+                    Task
+                </label>
+
+                <input
+                    id="task-input"
+                    type="text"
+                    placeholder="Enter your task..."
+                    required>
+
+                <label for="due-input" class="visually-hidden">
+                    Due Date
+                </label>
+
+                <input
+                    id="due-input"
+                    type="date">
+
+                <label for="category-select" class="visually-hidden">
+                    Category
+                </label>
+
+                <select id="category-select">
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option value="project">
+                        Project
+                    </option>
+
+                    <option value="personal">
+                        Personal
+                    </option>
+
+                    <option value="study">
+                        Study
+                    </option>
+
+                    <option value="work">
+                        Work
+                    </option>
+
+                    <option value="health">
+                        Health
+                    </option>
+
+                    <option value="finance">
+                        Finance
+                    </option>
+
+                    <option value="home">
+                        Home
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+                <label for="priority-select" class="visually-hidden">
+                    Priority
+                </label>
+
+                <select id="priority-select">
+
+                    <option value="">
+                        Select Priority
+                    </option>
+
+                    <option value="low">
+                        🟢 Low
+                    </option>
+
+                    <option value="medium">
+                        🟡 Medium
+                    </option>
+
+                    <option value="high">
+                        🔴 High
+                    </option>
+
+                </select>
+
+                <label for="new-category" class="visually-hidden">
+                    New Category
+                </label>
+
+                <input
+                    id="new-category"
+                    type="text"
+                    placeholder="Create new category">
+
+                <button
+                    id="add-btn"
+                    type="submit">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Task
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- =========================
+             CONTROLS
+        ========================== -->
+
+        <section
+            id="controls-section"
+            class="controls">
+
+            <div class="filters">
+
+                <button
+                    type="button"
+                    class="filter active"
+                    data-filter="all">
+
+                    All
+
+                </button>
+
+                <button
+                    type="button"
+                    class="filter"
+                    data-filter="active">
+
+                    Active
+
+                </button>
+
+                <button
+                    type="button"
+                    class="filter"
+                    data-filter="completed">
+
+                    Completed
+
+                </button>
+
+            </div>
+
+            <label
+                for="search"
+                class="visually-hidden">
+
+                Search Tasks
+
+            </label>
+
+            <input
+                id="search"
+                type="search"
+                placeholder="Search by task, category, priority, or date...">
+
+            <div class="sort">
+
+                <label for="sort-select">
+
+                    <i class="fa-solid fa-arrow-down-wide-short"></i>
+                    Sort By
+
+                </label>
+
+                <select id="sort-select">
+
+                    <option value="newest">
+                        Newest
+                    </option>
+
+                    <option value="oldest">
+                        Oldest
+                    </option>
+
+                    <option value="priority">
+                        Priority
+                    </option>
+
+                    <option value="category">
+                        Category
+                    </option>
+
+                    <option value="due">
+                        Due Date
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+             TASK SECTION
+        ========================== -->
+
+        <section id="task-section">
+
+            <div class="task-header">
+
+                <h2>
+                    <i class="fa-solid fa-list"></i>
+                    Task List
+                </h2>
+
+            </div>
+
+            <p class="drag-hint">
+
+                <i class="fa-solid fa-up-down-left-right"></i>
+
+                Drag and drop tasks to reorder
+
+            </p>
+
+            <ul
+                id="tasks"
+                class="tasks"
+                aria-live="polite">
+
+                <!-- Tasks generated by JavaScript -->
+
+            </ul>
+
+            <p
+                id="no-tasks"
+                class="no-tasks">
+
+                <i class="fa-regular fa-face-smile"></i>
+
+                No tasks yet.
+                Start by adding your first task!
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <section
+            id="footer-stats">
+
+            <div id="stats">
+
+                <span id="total-count">
+
+                    0
+
+                </span>
+
+                Total •
+
+                <span id="active-count">
+
+                    0
+
+                </span>
+
+                Active •
+
+                <span id="completed-count">
+
+                    0
+
+                </span>
+
+                Completed
+
+            </div>
+
+        </section>
+
+        <button
+            id="clear-btn"
+            type="button">
+
+            <i class="fa-solid fa-trash"></i>
+
+            Clear Completed
+
+        </button>
+
+        <small>
+
+            Advanced Features:
+            Filters • Search • Categories • Priority • Due Dates • Drag & Drop • LocalStorage • Theme Toggle
+
+        </small>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
